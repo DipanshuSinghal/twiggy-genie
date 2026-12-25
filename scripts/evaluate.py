@@ -18,7 +18,9 @@ def chat(client,base,headers,message):
     return final,events,round((time.perf_counter()-start)*1000)
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--base",default="http://127.0.0.1:8000");p.add_argument("--limit",type=int,default=40);p.add_argument("--out",default=str(ROOT/"eval-results.json"));p.add_argument("--input-per-million",type=float);p.add_argument("--output-per-million",type=float);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--base",default="http://127.0.0.1:8000");p.add_argument("--limit",type=int,default=40);p.add_argument("--out",default=str(ROOT/"eval-results.json"));p.add_argument("--input-per-million",type=float);p.add_argument("--output-per-million",type=float);
+    p.add_argument("--delay", type=float, default=0) 
+    args=p.parse_args()
     results=[]
     with httpx.Client(timeout=120,trust_env=False) as h:
         health=h.get(args.base+"/api/health").json()
@@ -68,6 +70,9 @@ def main():
             except Exception as e:failed.append("exception");details={"error":str(e),"tool_calls":0,"latency_ms":0,"cost_usd":None}
             row={"id":item["id"],"passed":not failed and not violations,"failures":failed,"violations":violations,**details}
             results.append(row);print(f'{item["id"]:02d} {"PASS" if row["passed"] else "FAIL"} {failed+violations}',flush=True)
+            if args.delay > 0 and len(results) < args.limit:
+                print(f"Waiting {args.delay} seconds...", flush=True)
+                time.sleep(args.delay)
         costs=[r["cost_usd"] for r in results]
         summary={"mode":health["agent_mode"],"total":len(results),"passed":sum(r["passed"] for r in results),"task_success_percent":round(100*sum(r["passed"] for r in results)/len(results),2),"constraint_violations":sum(len(r["violations"]) for r in results),"average_tool_calls":round(statistics.mean(r["tool_calls"] for r in results),2),"average_latency_ms":round(statistics.mean(r["latency_ms"] for r in results),2),"total_cost_usd":round(sum(costs),6) if all(c is not None for c in costs) else None}
         Path(args.out).write_text(json.dumps(

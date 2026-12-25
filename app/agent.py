@@ -225,9 +225,61 @@ async def run(message,profile,token,uid,emit):
                     state["high_confirm"]=True
                     answer=f'This order costs ₹{pending["cart"]["total"]}, above ₹2,000. Please reply yes once more to authorize it.'
                 else:
-                    o=await t.call("place_order",confirmation_id=pending["confirmation_id"],confirm_high_value=bool(state.get("high_confirm")))
-                    state.pop("pending",None);state.pop("high_confirm",None);state["last_order"]=o["order_id"]
-                    answer=f'Order placed! Your simulated order ID is {o["order_id"]}. Estimated delivery: {o["cart"]["eta_minutes"]} minutes. You can ask to track your order.'
+                    state.pop("pending", None)
+                    state.pop("high_confirm", None)
+
+                    text = message.lower().strip().rstrip(".!?")
+                    clarification = None
+
+                    # Detect vague food requests
+                    if re.fullmatch(
+                        r"(?:something|anything)(?: (?:nice|good|tasty|delicious))?"
+                        r"|i'm hungry|i am hungry|hi|hello|order food",
+                        text
+                    ):
+                        clarification = (
+                            "What would you prefer — a full meal, "
+                            "a quick snack, or a dessert?"
+                        )
+
+                    # Detect cart modifications without an existing cart
+                    elif re.match(
+                        r"^(?:make it|add another|remove|swap|change)\b",
+                        text
+                    ):
+                        current_cart = await t.call("view_cart")
+
+                        if not current_cart["items"]:
+                            clarification = (
+                                "Your cart is empty. "
+                                "Which dish would you like to order?"
+                            )
+
+                    if clarification:
+                        answer = clarification
+
+                        state.setdefault("history", []).extend([
+                            {"role": "user", "content": message},
+                            {"role": "assistant", "content": answer}
+                        ])
+
+                        state["usage"] = {
+                            "prompt_tokens": 0,
+                            "completion_tokens": 0
+                        }
+
+                    elif (
+                        mode == "llm"
+                        and text not in {
+                            "checkout", "preview order", "review order",
+                            "show cart", "view cart"
+                        }
+                        and not re.search(r"\b(?:cancel|track|status)\b", text)
+                    ):
+                        answer = await llm_agent(message, profile, t, state)
+
+                    else:
+                        answer = await demo_agent(message, profile, t, state)
             elif NO.fullmatch(message.strip()) and pending:
                 state.pop("pending",None);state.pop("high_confirm",None)
                 answer="No order was placed. Your cart is still available if you want to make changes."
