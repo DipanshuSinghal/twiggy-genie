@@ -208,101 +208,159 @@ async def llm_agent(message,profile,t,state):
                 msgs.append({"role":"tool","tool_call_id":call["id"],"content":json.dumps(payload,ensure_ascii=False)})
     raise ToolFailure("Agent reached its tool-call limit. Please try a simpler request.")
 
-async def run(message,profile,token,uid,emit):
-    state=sessions.setdefault(uid,{})
-    state["last_seen"]=time.time()
-    pending=state.get("pending")
-    started=time.monotonic()
-    mode="llm" if API_KEY and MODEL else "demo"
-    async with toolbox(token,emit) as t:
+async def run(message, profile, token, uid, emit):
+    state = sessions.setdefault(uid, {})
+    state["last_seen"] = time.time()
+    pending = state.get("pending")
+    started = time.monotonic()
+    mode = "llm" if API_KEY and MODEL else "demo"
+
+    async with toolbox(token, emit) as t:
         try:
+            # Explicit order confirmation
             if YES.fullmatch(message.strip()):
-                if not pending: answer="There is no active order preview. What would you like to order?"
-                elif pending["expires_at"]<=time.time():
-                    state.pop("pending",None);p=await t.call("preview_order");state["pending"]=p
-                    answer="The previous confirmation expired. Please review again.\n\n"+preview_text(p)
-                elif pending["requires_additional_confirmation"] and not state.get("high_confirm"):
-                    state["high_confirm"]=True
-                    answer=f'This order costs ₹{pending["cart"]["total"]}, above ₹2,000. Please reply yes once more to authorize it.'
-                else:
+
+                if not pending:
+                    answer = "There is no active order preview. What would you like to order?"
+
+                elif pending["expires_at"] <= time.time():
                     state.pop("pending", None)
                     state.pop("high_confirm", None)
+                    p = await t.call("preview_order")
+                    state["pending"] = p
+                    answer = (
+                        "The previous confirmation expired. Please review again.\n\n"
+                        + preview_text(p)
+                    )
 
-                    text = message.lower().strip().rstrip(".!?")
-                    clarification = None
+                elif (
+                    pending["requires_additional_confirmation"]
+                    and not state.get("high_confirm")
+                ):
+                    state["high_confirm"] = True
+                    answer = (
+                        f'This order costs ₹{pending["cart"]["total"]}, '
+                        "above ₹2,000. Please reply yes once more to authorize it."
+                    )
 
-                    # Detect vague food requests
-                    if re.fullmatch(
-                        r"(?:something|anything)(?: (?:nice|good|tasty|delicious))?"
-                        r"|i'm hungry|i am hungry|hi|hello|order food",
-                        text
-                    ):
+                else:
+                    o = await t.call(
+                        "place_order",
+                        confirmation_id=pending["confirmation_id"],
+                        confirm_high_value=bool(state.get("high_confirm"))
+                    )
+
+                    state.pop("pending", None)
+                    state.pop("high_confirm", None)
+                    state["last_order"] = o["order_id"]
+
+                    answer = (
+                        f'Order placed! Your simulated order ID is {o["order_id"]}. '
+                        f'Estimated delivery: {o["cart"]["eta_minutes"]} minutes. '
+                        "You can ask to track your order."
+                    )
+
+            # User rejects the order
+            elif NO.fullmatch(message.strip()) and pending:
+                state.pop("pending", None)
+                state.pop("high_confirm", None)
+                answer = (
+                    "No order was placed. Your cart is still available "
+                    "if you want to make changes."
+                )
+
+            # Normal conversation
+            else:
+                state.pop("pending", None)
+                state.pop("high_confirm", None)
+
+                text = message.lower().strip().rstrip(".!?")
+                clarification = None
+
+                if re.fullmatch(
+                    r"(?:something|anything)(?: (?:nice|good|tasty|delicious))?"
+                    r"|i'm hungry|i am hungry|hi|hello|order food",
+                    text
+                ):
+                    clarification = (
+                        "What would you prefer — a full meal, "
+                        "a quick snack, or a dessert?"
+                    )
+
+                elif re.match(
+                    r"^(?:make it|add another|remove|swap|change)\b",
+                    text
+                ):
+                    current_cart = await t.call("view_cart")
+
+                    if not current_cart["items"]:
                         clarification = (
-                            "What would you prefer — a full meal, "
-                            "a quick snack, or a dessert?"
+                            "Your cart is empty. "
+                            "Which dish would you like to order?"
                         )
 
-                    # Detect cart modifications without an existing cart
-                    elif re.match(
-                        r"^(?:make it|add another|remove|swap|change)\b",
-                        text
-                    ):
-                        current_cart = await t.call("view_cart")
+                if clarification:
+                    answer = clarification
 
-                        if not current_cart["items"]:
-                            clarification = (
-                                "Your cart is empty. "
-                                "Which dish would you like to order?"
-                            )
+                    state.setdefault("history", []).extend([
+                        {"role": "user", "content": message},
+                        {"role": "assistant", "content": answer}
+                    ])
 
-                    if clarification:
-                        answer = clarification
+                    state["usage"] = {
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0
+                    }
 
-                        state.setdefault("history", []).extend([
-                            {"role": "user", "content": message},
-                            {"role": "assistant", "content": answer}
-                        ])
+                elif (
+                    mode == "llm"
+                    and text not in {
+                        "checkout", "preview order", "review order",
+                        "show cart", "view cart"
+                    }
+                    and not re.search(r"\b(?:cancel|track|status)\b", text)
+                ):
+                    answer = await llm_agent(
+                        message, profile, t, state
+                    )
 
-                        state["usage"] = {
-                            "prompt_tokens": 0,
-                            "completion_tokens": 0
-                        }
+                else:
+                    answer = await demo_agent(
+                        message, profile, t, state
+                    )
 
-                    elif (
-                        mode == "llm"
-                        and text not in {
-                            "checkout", "preview order", "review order",
-                            "show cart", "view cart"
-                        }
-                        and not re.search(r"\b(?:cancel|track|status)\b", text)
-                    ):
-                        answer = await llm_agent(message, profile, t, state)
+        except ToolFailure as e:
+            answer = (
+                f"I couldn't complete that action: {e}. "
+                "No order was placed by this action."
+            )
 
-                    else:
-                        answer = await demo_agent(message, profile, t, state)
-            elif NO.fullmatch(message.strip()) and pending:
-                state.pop("pending",None);state.pop("high_confirm",None)
-                answer="No order was placed. Your cart is still available if you want to make changes."
-            else:
-                state.pop("pending",None);state.pop("high_confirm",None)
-                if mode=="llm" and message.lower().strip() not in {"checkout","preview order","review order","show cart","view cart"} and not re.search(r"\b(?:cancel|track|status)\b",message.lower()):
-                    answer=await llm_agent(message,profile,t,state)
-                else:answer=await demo_agent(message,profile,t,state)
-        except ToolFailure as e:answer=f"I couldn’t complete that action: {e}. No order was placed by this action."
         except httpx.HTTPStatusError as e:
             print(f"LLM API Error: {e.response.status_code}", flush=True)
-            print(f"Retry-After: {e.response.headers.get('Retry-After')}", flush=True)
 
-            details = e.response.text.replace(API_KEY, "[REDACTED]")
+            details = e.response.text
+            if API_KEY:
+                details = details.replace(API_KEY, "[REDACTED]")
+
             print(details[:1000], flush=True)
-
             answer = "The language model is temporarily unavailable."
 
         except httpx.RequestError as e:
-            print(f"LLM Connection Error: {type(e).__name__}", flush=True)
-
+            print(
+                f"LLM connection error: {type(e).__name__}",
+                flush=True
+            )
             answer = "Unable to connect to the language model."
-        cart=await t.call("view_cart")
-        usage=state.pop("usage",None)
-        return {"text":answer,"cart":cart,"tool_calls":t.calls,"latency_ms":round((time.monotonic()-started)*1000),
-                "mode":mode,"usage":usage,"pending_confirmation":bool(state.get("pending"))}
+
+        cart = await t.call("view_cart")
+        usage = state.pop("usage", None)
+
+        return {
+            "text": answer,
+            "cart": cart,
+            "tool_calls": t.calls,
+            "latency_ms": round((time.monotonic() - started) * 1000),
+            "mode": mode,
+            "usage": usage,
+            "pending_confirmation": bool(state.get("pending"))
+        }
