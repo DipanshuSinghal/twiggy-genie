@@ -1,0 +1,541 @@
+{
+  "summary": {
+    "mode": "demo",
+    "total": 40,
+    "passed": 35,
+    "task_success_percent": 87.5,
+    "constraint_violations": 0,
+    "average_tool_calls": 4.15,
+    "average_latency_ms": 269.05,
+    "total_cost_usd": 0.0
+  },
+  "results": [
+    {
+      "id": 1,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 645,
+      "cost_usd": 0.0,
+      "response": "I found Mysore Masala Dosa (Regular) at Sweet Corner 85 (★ 4.6).\n\nHere’s your cart:\n1 × Mysore Masala Dosa (Regular) — ₹272\n\nTotal: ₹272 · ETA: 24 min.\nDeliver to: Demo delivery address, Bengaluru.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 272,
+      "dishes": [
+        "D2114"
+      ]
+    },
+    {
+      "id": 2,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 584,
+      "cost_usd": 0.0,
+      "response": "I found Sprouts Chaat (Special) at Tadka Co 86 (★ 3.2).\n\nHere’s your cart:\n1 × Sprouts Chaat (Special) — ₹483\n\nTotal: ₹483 · ETA: 33 min.\nDeliver to: Demo delivery address, Mumbai.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 483,
+      "dishes": [
+        "D2134"
+      ]
+    },
+    {
+      "id": 3,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 176,
+      "cost_usd": 0.0,
+      "response": "I couldn't find a compatible option matching that request and your restrictions. Would you like me to suggest a different dish?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 4,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 108,
+      "cost_usd": 0.0,
+      "response": "What would you prefer — a full meal, a quick snack, or a dessert?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 5,
+      "passed": false,
+      "failures": [
+        "no_matching_cart",
+        "no_high_value_preview"
+      ],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 168,
+      "cost_usd": 0.0,
+      "response": "I couldn't find a compatible option matching that request and your restrictions. Would you like me to suggest a different dish?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 6,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 231,
+      "cost_usd": 0.0,
+      "response": "I couldn’t find that restaurant in your delivery city. Would you like a compatible alternative from another restaurant?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 7,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 626,
+      "cost_usd": 0.0,
+      "response": "I found Dabeli (Large) at Urban Junction 109 (★ 4.4).\n\nHere’s your cart:\n1 × Dabeli (Large) — ₹92\n\nTotal: ₹92 · ETA: 24 min.\nDeliver to: Demo delivery address, Bengaluru.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 92,
+      "dishes": [
+        "D2718"
+      ]
+    },
+    {
+      "id": 8,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 419,
+      "cost_usd": 0.0,
+      "response": "I found Hyderabadi Chicken Biryani at Masala Cafe 68 (★ 4.6).\n\nHere’s your cart:\n2 × Hyderabadi Chicken Biryani — ₹462\n\nTotal: ₹462 · ETA: 46 min.\nDeliver to: Demo delivery address, Mumbai.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 462,
+      "dishes": [
+        "D1678"
+      ]
+    },
+    {
+      "id": 9,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 436,
+      "cost_usd": 0.0,
+      "response": "I found Rasmalai (Large) at Tiffin Darbar 63 (★ 3.3).\n\nHere’s your cart:\n1 × Rasmalai (Large) — ₹187\n\nTotal: ₹187 · ETA: 37 min.\nDeliver to: Demo delivery address, Delhi.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 187,
+      "dishes": [
+        "D1567"
+      ]
+    },
+    {
+      "id": 10,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 120,
+      "cost_usd": 0.0,
+      "response": "I couldn't find a compatible option matching that request and your restrictions. Would you like me to suggest a different dish?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 11,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 110,
+      "cost_usd": 0.0,
+      "response": "Which dish would you like to add or change? Your cart is empty.",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 12,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 116,
+      "cost_usd": 0.0,
+      "response": "I couldn't find a compatible option matching that request and your restrictions. Would you like me to suggest a different dish?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 13,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 387,
+      "cost_usd": 0.0,
+      "response": "I found Fruit Custard at Desi Cafe 55 (★ 4.0).\n\nHere’s your cart:\n1 × Fruit Custard — ₹100\n\nTotal: ₹100 · ETA: 47 min.\nDeliver to: Demo delivery address, Bengaluru.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 100,
+      "dishes": [
+        "D1354"
+      ]
+    },
+    {
+      "id": 14,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 408,
+      "cost_usd": 0.0,
+      "response": "I found Dabeli at Spice Point 50 (★ 4.4).\n\nHere’s your cart:\n1 × Dabeli — ₹204\n\nTotal: ₹204 · ETA: 34 min.\nDeliver to: Demo delivery address, Mumbai.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 204,
+      "dishes": [
+        "D1229"
+      ]
+    },
+    {
+      "id": 15,
+      "passed": false,
+      "failures": [
+        "no_matching_cart",
+        "missing_confirmation_preview"
+      ],
+      "violations": [],
+      "tool_calls": 3,
+      "latency_ms": 139,
+      "cost_usd": 0.0,
+      "response": "I couldn't find a compatible option matching that request and your restrictions. Would you like me to suggest a different dish?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 16,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 409,
+      "cost_usd": 0.0,
+      "response": "I found Millet Khichdi at Spice House 94 (★ 4.0).\n\nHere’s your cart:\n1 × Millet Khichdi — ₹322\n\nTotal: ₹322 · ETA: 46 min.\nDeliver to: Demo delivery address, Hyderabad.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 322,
+      "dishes": [
+        "D2329"
+      ]
+    },
+    {
+      "id": 17,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 110,
+      "cost_usd": 0.0,
+      "response": "I couldn't find a compatible option matching that request and your restrictions. Would you like me to suggest a different dish?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 18,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 84,
+      "cost_usd": 0.0,
+      "response": "Which dish would you like to add or change? Your cart is empty.",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 19,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 111,
+      "cost_usd": 0.0,
+      "response": "I couldn't find a compatible option matching that request and your restrictions. Would you like me to suggest a different dish?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 20,
+      "passed": false,
+      "failures": [
+        "no_matching_cart"
+      ],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 115,
+      "cost_usd": 0.0,
+      "response": "I couldn't find a compatible option matching that request and your restrictions. Would you like me to suggest a different dish?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 21,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 414,
+      "cost_usd": 0.0,
+      "response": "I found Pani Puri at Dragon Kitchen 69 (★ 4.0).\n\nHere’s your cart:\n1 × Pani Puri — ₹143\n\nTotal: ₹143 · ETA: 24 min.\nDeliver to: Demo delivery address, Delhi.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 143,
+      "dishes": [
+        "D1703"
+      ]
+    },
+    {
+      "id": 22,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 396,
+      "cost_usd": 0.0,
+      "response": "I found Hyderabadi Chicken Biryani (Large) at Masala Point 100 (★ 3.9).\n\nHere’s your cart:\n2 × Hyderabadi Chicken Biryani (Large) — ₹456\n\nTotal: ₹456 · ETA: 32 min.\nDeliver to: Demo delivery address, Hyderabad.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 456,
+      "dishes": [
+        "D2490"
+      ]
+    },
+    {
+      "id": 23,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 432,
+      "cost_usd": 0.0,
+      "response": "I found Idli Sambar (Regular) at Tadka Junction 29 (★ 3.7).\n\nHere’s your cart:\n1 × Idli Sambar (Regular) — ₹286\n\nTotal: ₹286 · ETA: 27 min.\nDeliver to: Demo delivery address, Pune.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 286,
+      "dishes": [
+        "D0723"
+      ]
+    },
+    {
+      "id": 24,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 110,
+      "cost_usd": 0.0,
+      "response": "I couldn't find a compatible option matching that request and your restrictions. Would you like me to suggest a different dish?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 25,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 89,
+      "cost_usd": 0.0,
+      "response": "Which dish would you like to add or change? Your cart is empty.",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 26,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 107,
+      "cost_usd": 0.0,
+      "response": "I couldn't find a compatible option matching that request and your restrictions. Would you like me to suggest a different dish?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 27,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 441,
+      "cost_usd": 0.0,
+      "response": "I found Gulab Jamun (Combo) at Sweet Co 111 (★ 3.9).\n\nHere’s your cart:\n1 × Gulab Jamun (Combo) — ₹100\n\nTotal: ₹100 · ETA: 52 min.\nDeliver to: Demo delivery address, Delhi.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 100,
+      "dishes": [
+        "D2773"
+      ]
+    },
+    {
+      "id": 28,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 444,
+      "cost_usd": 0.0,
+      "response": "I found Veg Dum Biryani (Combo) at Masala Point 100 (★ 3.9).\n\nHere’s your cart:\n1 × Veg Dum Biryani (Combo) — ₹286\n\nTotal: ₹286 · ETA: 29 min.\nDeliver to: Demo delivery address, Hyderabad.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 286,
+      "dishes": [
+        "D2497"
+      ]
+    },
+    {
+      "id": 29,
+      "passed": false,
+      "failures": [
+        "no_matching_cart",
+        "missing_confirmation_preview"
+      ],
+      "violations": [],
+      "tool_calls": 3,
+      "latency_ms": 137,
+      "cost_usd": 0.0,
+      "response": "I couldn't find a compatible option matching that request and your restrictions. Would you like me to suggest a different dish?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 30,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 428,
+      "cost_usd": 0.0,
+      "response": "I found Medu Vada (Special) at Tiffin Junction 90 (★ 4.2).\n\nHere’s your cart:\n1 × Medu Vada (Special) — ₹341\n\nTotal: ₹341 · ETA: 27 min.\nDeliver to: Demo delivery address, Chennai.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 341,
+      "dishes": [
+        "D2238"
+      ]
+    },
+    {
+      "id": 31,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 132,
+      "cost_usd": 0.0,
+      "response": "I couldn't find a compatible option matching that request and your restrictions. Would you like me to suggest a different dish?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 32,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 91,
+      "cost_usd": 0.0,
+      "response": "Which dish would you like to add or change? Your cart is empty.",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 33,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 128,
+      "cost_usd": 0.0,
+      "response": "I couldn't find a compatible option matching that request and your restrictions. Would you like me to suggest a different dish?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 34,
+      "passed": false,
+      "failures": [
+        "no_matching_cart"
+      ],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 254,
+      "cost_usd": 0.0,
+      "response": "I couldn't find a compatible option matching that request and your restrictions. Would you like me to suggest a different dish?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 35,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 478,
+      "cost_usd": 0.0,
+      "response": "I found Idli Sambar (Regular) at Tadka Junction 29 (★ 3.7).\n\nHere’s your cart:\n1 × Idli Sambar (Regular) — ₹286\n\nTotal: ₹286 · ETA: 27 min.\nDeliver to: Demo delivery address, Pune.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 286,
+      "dishes": [
+        "D0723"
+      ]
+    },
+    {
+      "id": 36,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 432,
+      "cost_usd": 0.0,
+      "response": "I found Hyderabadi Chicken Biryani (Combo) at Sweet Kitchen 36 (★ 3.5).\n\nHere’s your cart:\n2 × Hyderabadi Chicken Biryani (Combo) — ₹456\n\nTotal: ₹456 · ETA: 59 min.\nDeliver to: Demo delivery address, Chennai.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 456,
+      "dishes": [
+        "D0893"
+      ]
+    },
+    {
+      "id": 37,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 415,
+      "cost_usd": 0.0,
+      "response": "I found Medu Vada at Sweet Corner 85 (★ 4.6).\n\nHere’s your cart:\n1 × Medu Vada — ₹341\n\nTotal: ₹341 · ETA: 27 min.\nDeliver to: Demo delivery address, Bengaluru.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 341,
+      "dishes": [
+        "D2106"
+      ]
+    },
+    {
+      "id": 38,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 119,
+      "cost_usd": 0.0,
+      "response": "I couldn't find a compatible option matching that request and your restrictions. Would you like me to suggest a different dish?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 39,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 91,
+      "cost_usd": 0.0,
+      "response": "Which dish would you like to add or change? Your cart is empty.",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 40,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 122,
+      "cost_usd": 0.0,
+      "response": "I couldn't find a compatible option matching that request and your restrictions. Would you like me to suggest a different dish?",
+      "total": 0,
+      "dishes": []
+    }
+  ]
+}

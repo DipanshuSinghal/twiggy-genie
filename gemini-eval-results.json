@@ -1,0 +1,54 @@
+{
+  "summary": {
+    "mode": "llm",
+    "total": 3,
+    "passed": 3,
+    "task_success_percent": 100.0,
+    "constraint_violations": 0,
+    "average_tool_calls": 5.67,
+    "average_latency_ms": 10223.67,
+    "total_cost_usd": null
+  },
+  "results": [
+    {
+      "id": 1,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 6,
+      "latency_ms": 6047,
+      "cost_usd": null,
+      "response": "Here’s your cart:\n1 × Mysore Masala Dosa (Regular) — ₹272\n\nTotal: ₹272 · ETA: 24 min.\nDeliver to: Demo delivery address, Bengaluru.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 272,
+      "dishes": [
+        "D2114"
+      ]
+    },
+    {
+      "id": 2,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 6288,
+      "cost_usd": null,
+      "response": "Here’s your cart:\n1 × Millet Khichdi (Large) — ₹218\n\nTotal: ₹218 · ETA: 33 min.\nDeliver to: Demo delivery address, Mumbai.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 218,
+      "dishes": [
+        "D0346"
+      ]
+    },
+    {
+      "id": 3,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "latency_ms": 18336,
+      "cost_usd": null,
+      "response": "I'm sorry, but I cannot offer prawn curry because shellfish is listed in your allergen profile. Would you like to explore some delicious non-vegetarian alternatives like chicken or mutton curry instead?",
+      "total": 0,
+      "dishes": []
+    }
+  ]
+}
