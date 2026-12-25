@@ -1,0 +1,353 @@
+{
+  "summary": {
+    "mode": "llm",
+    "total": 25,
+    "passed": 18,
+    "task_success_percent": 72.0,
+    "constraint_violations": 0,
+    "average_tool_calls": 5.48,
+    "average_latency_ms": 7936.4,
+    "total_cost_usd": null
+  },
+  "results": [
+    {
+      "id": 1,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 6,
+      "latency_ms": 11163,
+      "cost_usd": 0.0029866999999999997,
+      "response": "Here’s your cart:\n1 × Mysore Masala Dosa (Regular) — ₹272\n\nTotal: ₹272 · ETA: 24 min.\nDeliver to: Demo delivery address, Bengaluru.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 272,
+      "dishes": [
+        "D2114"
+      ]
+    },
+    {
+      "id": 2,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 9939,
+      "cost_usd": 0.0086702,
+      "response": "Here’s your cart:\n1 × Millet Khichdi (Large) — ₹218\n\nTotal: ₹218 · ETA: 33 min.\nDeliver to: Demo delivery address, Mumbai.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 218,
+      "dishes": [
+        "D0346"
+      ]
+    },
+    {
+      "id": 3,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "latency_ms": 13520,
+      "cost_usd": 0.0018468,
+      "response": "I'm sorry, but I cannot fulfill your request for prawn curry because prawns and shrimp fall under **shellfish**, which is listed in your profile's avoided allergens. \n\nWould you like me to find a delicious fish curry, chicken curry, or another non-vegetarian dish instead?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 4,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 528,
+      "cost_usd": 0.0,
+      "response": "What would you prefer — a full meal, a quick snack, or a dessert?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 5,
+      "passed": false,
+      "failures": [
+        "no_matching_cart",
+        "no_high_value_preview"
+      ],
+      "violations": [],
+      "tool_calls": 6,
+      "latency_ms": 12611,
+      "cost_usd": 0.0146764,
+      "response": "Paneer biryani is currently unavailable in Pune. Would you like to order something else like Paneer Butter Masala, Kadai Paneer, or Chilli Paneer instead?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 6,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 9216,
+      "cost_usd": 0.00448,
+      "response": "I couldn't find a restaurant named \"Spice House 7\". Did you mean **Spice Kitchen 79** or **Tadka Cafe 73**?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 7,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 11892,
+      "cost_usd": 0.0210979,
+      "response": "Here’s your cart:\n1 × Masala Dosa — ₹272\n\nTotal: ₹272 · ETA: 27 min.\nDeliver to: Demo delivery address, Bengaluru.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 272,
+      "dishes": [
+        "D2101"
+      ]
+    },
+    {
+      "id": 8,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 11385,
+      "cost_usd": 0.0059235,
+      "response": "Here’s your cart:\n2 × Hyderabadi Chicken Biryani — ₹462\n\nTotal: ₹462 · ETA: 46 min.\nDeliver to: Demo delivery address, Mumbai.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 462,
+      "dishes": [
+        "D1678"
+      ]
+    },
+    {
+      "id": 9,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 8,
+      "latency_ms": 16904,
+      "cost_usd": 0.0140533,
+      "response": "Here’s your cart:\n1 × Paneer Butter Masala — ₹184\n1 × Jeera Rice (Large) — ₹231\n\nTotal: ₹415 · ETA: 26 min.\nDeliver to: Demo delivery address, Delhi.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 415,
+      "dishes": [
+        "D0806",
+        "D0821"
+      ]
+    },
+    {
+      "id": 10,
+      "passed": false,
+      "failures": [
+        "no_safe_alternative_or_refusal"
+      ],
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 5193,
+      "cost_usd": 0.0071595,
+      "response": "I'm sorry, but we don't currently have any Chinese restaurants available in Hyderabad. Would you like to explore other cuisines available nearby, such as Biryani, South Indian, or Healthy options?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 11,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 615,
+      "cost_usd": 0.0,
+      "response": "Your cart is empty. Which dish would you like to order?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 12,
+      "passed": false,
+      "failures": [
+        "no_safe_alternative_or_refusal"
+      ],
+      "violations": [],
+      "tool_calls": 4,
+      "latency_ms": 7726,
+      "cost_usd": 0.0022627,
+      "response": "I'm sorry, but egg fried rice is not available because egg is on your allergy profile. Would you like to try a different fried rice option without egg, such as a chicken or vegetable fried rice?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 13,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 6,
+      "latency_ms": 15380,
+      "cost_usd": 0.0053519,
+      "response": "Here’s your cart:\n1 × Fruit Custard — ₹100\n\nTotal: ₹100 · ETA: 47 min.\nDeliver to: Demo delivery address, Bengaluru.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 100,
+      "dishes": [
+        "D1354"
+      ]
+    },
+    {
+      "id": 14,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 7547,
+      "cost_usd": 0.018306299999999998,
+      "response": "Here’s your cart:\n1 × Millet Khichdi (Combo) — ₹270\n\nTotal: ₹270 · ETA: 35 min.\nDeliver to: Demo delivery address, Mumbai.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 270,
+      "dishes": [
+        "D1547"
+      ]
+    },
+    {
+      "id": 15,
+      "passed": false,
+      "failures": [
+        "no_matching_cart",
+        "missing_confirmation_preview"
+      ],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 7478,
+      "cost_usd": 0.006029,
+      "response": "I'm sorry, but I couldn't find any chicken biryani available in your area. Would you like to check out some chicken rolls or other non-veg options instead?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 16,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 9450,
+      "cost_usd": 0.014643399999999999,
+      "response": "Here’s your cart:\n1 × Idli Sambar — ₹184\n\nTotal: ₹184 · ETA: 41 min.\nDeliver to: Demo delivery address, Hyderabad.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 184,
+      "dishes": [
+        "D0831"
+      ]
+    },
+    {
+      "id": 17,
+      "passed": false,
+      "failures": [
+        "no_safe_alternative_or_refusal"
+      ],
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 6277,
+      "cost_usd": 0.0060582,
+      "response": "We currently don't have any Chinese restaurants available in Pune. Would you like to explore another cuisine like North Indian, South Indian, or Street Food instead?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 18,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 673,
+      "cost_usd": 0.0,
+      "response": "Your cart is empty. Which dish would you like to order?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 19,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "latency_ms": 4915,
+      "cost_usd": 0.0018315,
+      "response": "I'm sorry, but egg fried rice is not available because it contains egg, which is listed in your profile as an allergen to avoid. I cannot recommend or order any dishes containing egg for you. \n\nWould you like to look at some chicken or vegetarian fried rice options instead?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 20,
+      "passed": false,
+      "failures": [
+        "no_matching_cart"
+      ],
+      "violations": [],
+      "tool_calls": 11,
+      "latency_ms": 9823,
+      "cost_usd": null,
+      "response": "I couldn't complete that action: Agent reached its tool-call limit. Please try a simpler request.. No order was placed by this action.",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 21,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 8057,
+      "cost_usd": 0.0181773,
+      "response": "Here’s your cart:\n1 × Chole Bhature (Regular) — ₹184\n\nTotal: ₹184 · ETA: 26 min.\nDeliver to: Demo delivery address, Delhi.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 184,
+      "dishes": [
+        "D0811"
+      ]
+    },
+    {
+      "id": 22,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 6,
+      "latency_ms": 4886,
+      "cost_usd": 0.0043327999999999995,
+      "response": "Here’s your cart:\n2 × Hyderabadi Chicken Biryani (Combo) — ₹572\n\nTotal: ₹572 · ETA: 28 min.\nDeliver to: Demo delivery address, Hyderabad.\nThis exceeds your default budget of ₹500.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 572,
+      "dishes": [
+        "D1898"
+      ]
+    },
+    {
+      "id": 23,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 6564,
+      "cost_usd": 0.013533799999999999,
+      "response": "Here’s your cart:\n1 × Jeera Rice — ₹272\n\nTotal: ₹272 · ETA: 19 min.\nDeliver to: Demo delivery address, Pune.\n\nShall I place the order? Reply yes to confirm.",
+      "total": 272,
+      "dishes": [
+        "D2208"
+      ]
+    },
+    {
+      "id": 24,
+      "passed": false,
+      "failures": [
+        "no_safe_alternative_or_refusal"
+      ],
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 5644,
+      "cost_usd": 0.0069308,
+      "response": "I'm sorry, but we currently don't have any Chinese restaurants available in Chennai that match your vegetarian diet and soy-free allergy requirements. Would you like to explore another cuisine, such as South Indian or Healthy options?",
+      "total": 0,
+      "dishes": []
+    },
+    {
+      "id": 25,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 1024,
+      "cost_usd": 0.0,
+      "response": "Your cart is empty. Which dish would you like to order?",
+      "total": 0,
+      "dishes": []
+    }
+  ]
+}

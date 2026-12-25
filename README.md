@@ -199,6 +199,13 @@ The full demo report is included in [eval-results.json](eval-results.json). The 
 
 Five demo intents failed strict completion: #5 (paneer biryani in Pune); #15 and #29 (chicken biryani in Delhi and Pune); #20 and #34 (compatible desserts under ₹150 in Mumbai and Hyderabad). No matching dishes were available at open restaurants in the supplied catalogue. The agent did not fabricate alternatives. Intent #6 names a restaurant absent from the dataset; an honest alternative prompt is accepted. The dedicated integration check independently verifies high-value confirmation.
 
+### API Cost Analysis
+
+- Estimated API cost: $0.178352 (24 of 25 intents).
+- Average estimated cost per priced intent: $0.007431.
+- Token usage was unavailable for one intent.
+- The complete evaluation cost is therefore unavailable.
+
 ### Remote MCP integration (deployed service)
 
 The official Python MCP client successfully connected to the HTTPS endpoint. The following output was observed when running the integration script against Render:
