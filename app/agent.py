@@ -237,7 +237,19 @@ async def run(message,profile,token,uid,emit):
                     answer=await llm_agent(message,profile,t,state)
                 else:answer=await demo_agent(message,profile,t,state)
         except ToolFailure as e:answer=f"I couldn’t complete that action: {e}. No order was placed by this action."
-        except httpx.HTTPError:answer="The configured language model is unavailable. Please check the provider configuration and try again."
+        except httpx.HTTPStatusError as e:
+            print(f"LLM API Error: {e.response.status_code}", flush=True)
+            print(f"Retry-After: {e.response.headers.get('Retry-After')}", flush=True)
+
+            details = e.response.text.replace(API_KEY, "[REDACTED]")
+            print(details[:1000], flush=True)
+
+            answer = "The language model is temporarily unavailable."
+
+        except httpx.RequestError as e:
+            print(f"LLM Connection Error: {type(e).__name__}", flush=True)
+
+            answer = "Unable to connect to the language model."
         cart=await t.call("view_cart")
         usage=state.pop("usage",None)
         return {"text":answer,"cart":cart,"tool_calls":t.calls,"latency_ms":round((time.monotonic()-started)*1000),
